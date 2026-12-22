@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ m.title }}</h1>
+<p><b>City:</b> {{ m.city }} &middot; <b>Danger:</b> {{ m.danger }} &middot; <b>Status:</b> {{ m.status }}</p>
+<p>{{ m.briefing }}</p>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My missions</h1>
+<form method="get">
+  <input name="q" value="{{ q }}" placeholder="Search mission title">
+  <button type="submit">Search</button>
+</form>
+<table>
+  <tr><th>ID</th><th>Title</th><th>City</th><th>Danger</th><th>Status</th><th>Actions</th></tr>
+  {% for m in missions %}
+  <tr>
+    <td>{{ m.id }}</td>
+    <td><a href="{{ url_for('mission_detail', mission_id=m.id) }}">{{ m.title }}</a></td>
+    <td>{{ m.city }}</td>
+    <td>{{ m.danger }}</td>
+    <td>{{ m.status }}</td>
+    <td>
+      {% if m.status == 'assigned' %}
+      <form method="post" action="{{ url_for('accept_mission', mission_id=m.id) }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Accept</button>
+      </form>
+      {% endif %}
+      {% if m.status in ('proposed', 'assigned', 'accepted') %}
+      <form method="post" action="{{ url_for('abort_mission', mission_id=m.id) }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Abort</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">No missions.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

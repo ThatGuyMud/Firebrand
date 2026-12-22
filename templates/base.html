@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Firebrand</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <a href="{{ url_for('index') }}">Home</a>
+  {% if g.user %}
+    <a href="{{ url_for('missions') }}">My missions</a>
+    <a href="{{ url_for('new_mission') }}">Propose mission</a>
+    <a href="{{ url_for('profile') }}">Profile</a>
+    {% if g.user.role == 'commander' %}
+      <a href="{{ url_for('admin') }}">Command centre</a>
+      <a href="{{ url_for('assign') }}">Assign mission</a>
+    {% endif %}
+    <form method="post" action="{{ url_for('logout') }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Logout ({{ g.user.username }})</button>
+    </form>
+  {% else %}
+    <a href="{{ url_for('login') }}">Login</a>
+    <a href="{{ url_for('register') }}">Register</a>
+  {% endif %}
+</nav>
+<main>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

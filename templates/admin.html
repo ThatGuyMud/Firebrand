@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Command centre: all missions</h1>
+<table>
+  <tr><th>ID</th><th>Hero</th><th>Title</th><th>City</th><th>Danger</th><th>Status</th><th>Change</th></tr>
+  {% for m in missions %}
+  <tr>
+    <td>{{ m.id }}</td><td>{{ m.username }}</td><td>{{ m.title }}</td><td>{{ m.city }}</td>
+    <td>{{ m.danger }}</td><td>{{ m.status }}</td>
+    <td>
+      <form method="post" action="{{ url_for('set_status', mission_id=m.id) }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <select name="status">
+          {% for s in statuses %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+        </select>
+        <button type="submit">Set</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

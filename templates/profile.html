@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Profile</h1>
+<p><b>Hero name:</b> {{ g.user.username }}</p>
+<p><b>Secret identity:</b> {{ real_name }}</p>
+<p><b>Role:</b> {{ g.user.role }}</p>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Assign a mission</h1>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Hero
+    <select name="hero">
+      {% for h in heroes %}<option value="{{ h }}">{{ h }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Title <input name="title" required></label>
+  <label>City
+    <select name="city">
+      {% for c in cities %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Danger level
+    <select name="danger">
+      {% for d in levels %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Briefing <textarea name="briefing" required></textarea></label>
+  <button type="submit">Assign</button>
+</form>
+{% endblock %}
