@@ -443,4 +443,4 @@ def create_app(test_config=None):
 if __name__ == "__main__":
     application = create_app()
     seed_db(application)
-    application.run(host="127.0.0.1", port=5000, debug=False)
+    application.run(host=os.environ.get("HOST", "127.0.0.1"), port=5000, debug=False)
