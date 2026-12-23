@@ -68,3 +68,7 @@ Docker
 Build with docker build -t myapp:v1 . and run with
 docker run -p 5000:5000 --env-file .env myapp:v1.
 Secrets are given at run time and are not stored in the image.
+
+Pipeline
+GitHub Actions installs the requirements and runs pytest on every push
+and pull request, with read-only permissions.
