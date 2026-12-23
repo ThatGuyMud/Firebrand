@@ -64,3 +64,7 @@ The flags `RBAC_ON`, `CSRF_ON`, `HEADERS_ON` exist only so the demo and tests ca
 3. **CSRF:** run `python demo_attacks.py`, which sends a forged request with no token with the
    defence OFF (works) and ON (400). A real browser also sends the SameSite cookie rule, so the
    script is the clearest proof.
+Docker
+Build with docker build -t myapp:v1 . and run with
+docker run -p 5000:5000 --env-file .env myapp:v1.
+Secrets are given at run time and are not stored in the image.
