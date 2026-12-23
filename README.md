@@ -72,3 +72,8 @@ Secrets are given at run time and are not stored in the image.
 Pipeline
 GitHub Actions installs the requirements and runs pytest on every push
 and pull request, with read-only permissions.
+
+Kubernetes
+Create the secret with kubectl create secret generic firebrand-secrets --from-env-file=.env,
+then run kubectl apply -f deployment.yaml -f service.yaml and
+kubectl port-forward service/firebrand 5000:5000.
