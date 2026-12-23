@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: firebrand
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: firebrand
+  template:
+    metadata:
+      labels:
+        app: firebrand
+    spec:
+      containers:
+        - name: firebrand
+          image: myapp:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - secretRef:
+                name: firebrand-secrets
