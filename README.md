@@ -64,3 +64,16 @@ The flags `RBAC_ON`, `CSRF_ON`, `HEADERS_ON` exist only so the demo and tests ca
 3. **CSRF:** run `python demo_attacks.py`, which sends a forged request with no token with the
    defence OFF (works) and ON (400). A real browser also sends the SameSite cookie rule, so the
    script is the clearest proof.
+Docker
+Build with docker build -t myapp:v1 . and run with
+docker run -p 5000:5000 --env-file .env myapp:v1.
+Secrets are given at run time and are not stored in the image.
+
+Pipeline
+GitHub Actions installs the requirements and runs pytest on every push
+and pull request, with read-only permissions.
+
+Kubernetes
+Create the secret with kubectl create secret generic firebrand-secrets --from-env-file=.env,
+then run kubectl apply -f deployment.yaml -f service.yaml and
+kubectl port-forward service/firebrand 5000:5000.
