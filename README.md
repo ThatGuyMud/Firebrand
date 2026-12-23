@@ -77,3 +77,5 @@ Kubernetes
 Create the secret with kubectl create secret generic firebrand-secrets --from-env-file=.env,
 then run kubectl apply -f deployment.yaml -f service.yaml and
 kubectl port-forward service/firebrand 5000:5000.
+
+i forgot to do the 5th commit..
